@@ -4,12 +4,16 @@ import { BaseOptions } from '../models/base-options';
 export function buildCommand(
   baseCommand: string,
   options: BaseOptions,
-  context: ExecutorContext
+  context: ExecutorContext,
 ): string[] {
   const args = [];
 
   if (options.toolchain && options.toolchain !== 'stable') {
     args.push(`+${options.toolchain}`);
+  }
+
+  if (options.auditable) {
+    args.push('auditable');
   }
 
   args.push(baseCommand);
@@ -20,6 +24,10 @@ export function buildCommand(
     }
 
     if (key === 'args') {
+      continue;
+    }
+      
+    if (key === 'auditable') {
       continue;
     }
 
@@ -37,14 +45,14 @@ export function buildCommand(
     }
   }
 
-  if (!args.includes("--package")) {
-    args.push("-p", context.projectName);
+  if (!args.includes('--package')) {
+    args.push('-p', context.projectName);
   }
 
   if (options.args && Array.isArray(options.args)) {
-    args.push("--", ...options.args);
+    args.push('--', ...options.args);
   } else if (options.args && !Array.isArray(options.args)) {
-    args.push("--", options.args);
+    args.push('--', options.args);
   }
 
   return args;
