@@ -64,5 +64,7 @@
       "!{projectRoot}/src/test-setup.[jt]s"
     ]
   },
-  "useLegacyCache": false
+  "useLegacyCache": false,
+  "nxCloudId": "6b10884bbc925ace3044c2f6",
+  "nxCloudUrl": "https://staging.nx.app"
 }
