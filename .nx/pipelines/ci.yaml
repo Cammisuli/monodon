@@ -1,4 +1,6 @@
 # yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+# Built from what your GitHub Actions CI runs (.github/workflows/ci.yml).
+# Review the steps before merging.
 triggers:
   pull-requests:
     event: PR
@@ -15,7 +17,9 @@ workflows:
     # They start with every run: large runs can finish sooner, and runs usually use more credits.
     # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
     # workers: 3
+    # Not carried over from GitHub Actions: actions (dtolnay/rust-toolchain).
     steps:
-      - name: Run affected tasks
+      # From .github/workflows/ci.yml (job checks)
+      - name: 'Run build, test, lint, e2e'
         script: |
-          yarn nx affected -t lint test build
+          yarn nx run-many -t build test lint e2e --exclude=monodon
