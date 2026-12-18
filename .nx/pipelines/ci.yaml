@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+triggers:
+  pull-requests:
+    event: PR
+    branches: [main]
+  pushes:
+    event: PUSH
+    branches: [main]
+
+workflows:
+  main:
+    resource-class: docker_linux_amd64/large
+    image: ubuntu24.04-node24.22-v3
+    # Init steps run on the main job and on every worker, so each prints its CPU.
+    init-steps:
+      - name: Checkout
+        uses: nx-cloud/checkout@v6.2
+      - name: Install Node
+        uses: nx-cloud/install-node@v6.2
+        inputs:
+          cache: auto
+          cache_base_branch: main
+      - name: Install Node Modules
+        uses: nx-cloud/install-node-modules@v6.2
+      - name: Print CPU type
+        script: |
+          grep -m1 'model name' /proc/cpuinfo
+          nproc
+          lscpu
+    workers: 2
+    steps:
+      - name: Print CPU type
+        script: grep -m1 'model name' /proc/cpuinfo
