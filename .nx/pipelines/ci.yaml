@@ -11,6 +11,7 @@ workflows:
   main:
     resource-class: docker_linux_amd64/large
     image: ubuntu24.04-node24.22-v3
+    workers: false
     init-steps:
       - name: Checkout
         uses: nx-cloud/checkout@v6.2
