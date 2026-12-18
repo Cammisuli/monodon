@@ -1,6 +1,4 @@
 # yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
-# Built from what your GitHub Actions CI runs (.github/workflows/ci.yml).
-# Review the steps before merging.
 triggers:
   pull-requests:
     event: PR
@@ -11,38 +9,14 @@ triggers:
 
 workflows:
   main:
-    # Add more setup here (like Rust or Java) so workers get it too.
-    # Copied from the linux-large-js launch template.
-    # https://nx.dev/docs/kb/launch-templates
     resource-class: docker_linux_amd64/large
     image: ubuntu24.04-node24.22-v3
     init-steps:
       - name: Checkout
         uses: nx-cloud/checkout@v6.2
-      - name: Restore Browser Binary Cache
-        uses: nx-cloud/cache@v6.2
-        inputs:
-          key: package-lock.json|yarn.lock|pnpm-lock.yaml|"browsers"
-          paths: |
-            '../.cache/Cypress'
-          base-branch: main
-      - name: Install Node
-        uses: nx-cloud/install-node@v6.2
-        inputs:
-          cache: auto
-          cache_base_branch: main
-      - name: Install Node Modules
-        uses: nx-cloud/install-node-modules@v6.2
-      - name: Install Browsers (if needed)
-        uses: nx-cloud/install-browsers@v6.2
-    # Tasks run on this one machine. Uncomment workers to add 3 more machines like this one.
-    # Workers start with every run, so large runs can finish sooner and runs usually use more credits.
-    # Setup in the init-steps above runs on workers too.
-    # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
-    # workers: 3
-    # Not carried over from GitHub Actions: actions (dtolnay/rust-toolchain).
     steps:
-      # From .github/workflows/ci.yml (job checks)
-      - name: Run build, test, lint, e2e
+      - name: Print CPU type
         script: |
-          yarn nx run-many -t build test lint e2e --exclude=monodon
+          grep -m1 'model name' /proc/cpuinfo
+          nproc
+          lscpu
